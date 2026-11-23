@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Challenges in ML | Sharon Ochieng</title>
+  <meta name="description" content="Project 5: working through three real-world machine learning data challenges (data quality, bias and distribution shift, and privacy in data sharing) and turning them into a pre-deployment checklist.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .lifecycle { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .stage-card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: 10px; padding: 18px; }
+    .stage-card.s2 { border-top-color: var(--amber); }
+    .stage-card.s3 { border-top-color: #2e75b6; }
+    .stage-card .num { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .stage-card h4 { margin: 6px 0 8px; font-size: 18px; }
+    .stage-card p { margin: 6px 0; font-size: 15px; }
+    .stage-card dt { font-weight: 700; font-size: 14px; margin-top: 10px; }
+    .stage-card dd { margin: 2px 0 0; font-size: 15px; }
+    .check { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+    .check h3 { margin: 0 0 4px; }
+    .check fieldset { border: 0; padding: 0; margin: 18px 0 0; }
+    .check legend { font-weight: 700; margin-bottom: 6px; }
+    .check label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 15px; cursor: pointer; }
+    .check input { margin-top: 4px; accent-color: var(--teal); width: 16px; height: 16px; flex: none; }
+    .meter { margin-top: 18px; height: 10px; background: var(--mist); border-radius: 999px; overflow: hidden; }
+    .meter span { display: block; height: 100%; width: 0; background: var(--teal); transition: width .2s; }
+    .status { margin-top: 8px; font-size: 14px; color: var(--muted); }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+    .tbl th, .tbl td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tbl th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    .tbl-wrap { overflow-x: auto; }
+    .muted { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Sharon Ochieng</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#about">About</a>
+      <a href="index.html#artifacts" aria-current="page">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="artifact-hero">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html#artifacts">&larr; All projects</a></div>
+      <p class="eyebrow">Project 5 · Responsible machine learning · AIML-500</p>
+      <h1>Before You Deploy: Three Data Challenges Every ML Project Faces</h1>
+      <p>How I reasoned through data quality, bias, and privacy problems in three realistic scenarios, and the checklist I built from what I learned.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <!-- VISUAL: the three scenarios -->
+      <div class="lifecycle">
+        <div class="stage-card">
+          <span class="num">Scenario 1 · Data quality</span>
+          <h4>800,000 messy product reviews</h4>
+          <p>A sentiment model built on public reviews containing duplicates, spam, missing fields, many languages, emoji-only reviews, and labels taken from star ratings.</p>
+          <dl>
+            <dt>My decision</dt>
+            <dd>Remove exact and near-duplicates, including across languages, <em>before</em> splitting the data, so the same review cannot appear in both training and test sets (data leakage).</dd>
+            <dt>The trade-off I weighed</dt>
+            <dd>Deleting emoji-only and non-English reviews would make the data uniform, but it would lose diversity and the customers the model most needs to understand.</dd>
+            <dt>How I'd validate</dt>
+            <dd>Check whether star ratings agree with the sentiment of the review text before trusting them as labels.</dd>
+          </dl>
+        </div>
+        <div class="stage-card s2">
+          <span class="num">Scenario 2 · Bias and scaling</span>
+          <h4>A résumé screener moving to a new country</h4>
+          <p>A model trained on ten years of one company's hiring decisions, now to be used in a new country at ten times the volume.</p>
+          <dl>
+            <dt>Risks I identified</dt>
+            <dd>Résumés with unfamiliar formats may be rejected (distribution shift), and past hiring decisions are not the same as job success, so the model could learn to favor certain schools.</dd>
+            <dt>Evidence I'd require</dt>
+            <dd>Local résumés in the training data, and evaluation beyond overall accuracy, including balanced accuracy and error rates for each applicant group.</dd>
+            <dt>Safeguard</dt>
+            <dd>Use model uncertainty to flag low-confidence résumés for human review and, once labeled, for retraining.</dd>
+          </dl>
+        </div>
+        <div class="stage-card s3">
+          <span class="num">Scenario 3 · Privacy and sharing</span>
+          <h4>Two hospitals, one diagnostic model</h4>
+          <p>Two hospitals want to train a model together without moving sensitive patient records into each other's systems.</p>
+          <dl>
+            <dt>My decision</dt>
+            <dd>Keep patient data at each hospital and share model updates instead of raw records (federated learning).</dd>
+            <dt>Residual risk</dt>
+            <dd>Different coding practices mean the same code can mean different things at each site, so the data must be aligned before it is combined.</dd>
+            <dt>Still to strengthen</dt>
+            <dd>Security and governance: access controls, audit logs, and agreements on who may use the model and for what purpose.</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="muted">Summarized from my conversation with an AI coaching chatbot that posed each scenario and challenged my reasoning with follow-up questions.</p>
+
+      <div style="margin-top:48px">
+        <!-- TITLE -->
+        <div class="entry">
+          <div class="label">Title</div>
+          <div>
+            <h3>Before You Deploy: Three Data Challenges Every ML Project Faces</h3>
+            <p>An interactive case-based exercise from my Machine Learning Fundamentals course, in which I worked through three scenarios with an AI coaching chatbot: cleaning a messy review dataset, scaling a hiring model to a new country, and sharing sensitive data between hospitals. I turned my reasoning into a pre-deployment checklist that teams can use on their own projects.</p>
+          </div>
+        </div>
+
+        <!-- OBJECTIVE -->
+        <div class="entry">
+          <div class="label">Objective</div>
+          <div>
+            <p>Most machine learning failures do not come from the algorithm. They come from data that is messy, biased, unrepresentative, or handled carelessly. My goal was to practice spotting these problems before a model is deployed, to weigh the trade-offs of each fix, and to decide what evidence I would need before trusting a model in the real world.</p>
+          </div>
+        </div>
+
+        <!-- PROCESS -->
+        <div class="entry">
+          <div class="label">Process</div>
+          <div>
+            <ol>
+              <li><strong>Reason through each scenario:</strong> for each one, I proposed an approach, explained why, and answered follow-up questions designed to test my assumptions.</li>
+              <li><strong>Revise under questioning:</strong> my thinking changed as the coach pushed back. Two examples are in the table below.</li>
+              <li><strong>Connect the scenarios:</strong> I noticed the same pattern in all three: problems hidden in the data (duplicates, historical bias, inconsistent codes) can make a model look successful while it fails the people it is meant to serve.</li>
+              <li><strong>Adapt for the audience:</strong> I turned the exercise into a short summary of each scenario and an interactive checklist that project teams can use before deployment.</li>
+            </ol>
+            <div class="tbl-wrap" style="margin-top:16px">
+            <table class="tbl">
+              <thead><tr><th>My first idea</th><th>Feedback I received</th><th>How my thinking changed</th></tr></thead>
+              <tbody>
+                <tr><td>Use balanced accuracy to check the hiring model.</td><td>Balanced accuracy handles uneven classes, but fairness also needs error rates compared <em>across applicant groups</em>.</td><td>Evaluate the model separately for each group, for example with a confusion matrix per group.</td></tr>
+                <tr><td>Add the model's least-confident résumés to the training set.</td><td>That is active learning, but those résumés must first be labeled correctly by a person.</td><td>Route low-confidence cases to a human recruiter, which also protects applicants now.</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHECKLIST -->
+        <div class="entry">
+          <div class="label">Try it</div>
+          <div>
+            <div class="check" id="checklist">
+              <h3>Pre-deployment checklist</h3>
+              <p class="muted" style="margin-top:0">Tick what your project has done. Each item comes from one of the scenarios above.</p>
+              <fieldset>
+                <legend>Data quality</legend>
+                <label><input type="checkbox"> The raw data is preserved, and every cleaning step is documented.</label>
+                <label><input type="checkbox"> Duplicates and near-duplicates were removed before splitting into training and test sets.</label>
+                <label><input type="checkbox"> Labels were spot-checked against the underlying data by a person.</label>
+                <label><input type="checkbox"> Cleaning did not quietly remove groups the model needs to serve.</label>
+              </fieldset>
+              <fieldset>
+                <legend>Bias and scaling</legend>
+                <label><input type="checkbox"> We know what the labels actually measure, and whether they reflect past bias.</label>
+                <label><input type="checkbox"> The model was tested on data from the population where it will be used.</label>
+                <label><input type="checkbox"> Error rates were compared across relevant groups, not just overall accuracy.</label>
+                <label><input type="checkbox"> Uncertain or high-stakes cases go to a person, and decisions can be appealed.</label>
+              </fieldset>
+              <fieldset>
+                <legend>Privacy and governance</legend>
+                <label><input type="checkbox"> Only the data needed for the purpose is collected or shared.</label>
+                <label><input type="checkbox"> Data from different sources uses consistent definitions and codes.</label>
+                <label><input type="checkbox"> Access is limited, logged, and covered by an agreement on permitted uses.</label>
+                <label><input type="checkbox"> There is a plan to monitor the model after launch and pause it if problems appear.</label>
+              </fieldset>
+              <div class="meter" aria-hidden="true"><span id="bar"></span></div>
+              <p class="status" id="status" aria-live="polite">0 of 12 checks complete.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOLS -->
+        <div class="entry">
+          <div class="label">Tools</div>
+          <div>
+            <div class="tools">
+              <span>AI coaching chatbot (Claude, Anthropic)</span>
+              <span>Data cleaning and leakage prevention</span>
+              <span>Fairness evaluation</span>
+              <span>Distribution shift analysis</span>
+              <span>Federated learning concepts</span>
+              <span>HTML, CSS, and JavaScript</span>
+            </div>
+            <p class="muted">The scenarios and feedback came from an AI coach in a course exercise. The decisions and reasoning shown here are my own, and the checklist and this page were drafted with AI help and reviewed by me.</p>
+          </div>
+        </div>
+
+        <!-- VALUE -->
+        <div class="entry">
+          <div class="label">Value</div>
+          <div>
+            <div class="value-box">For <strong>data teams, product managers, and organizations adopting AI</strong>, this project shows that I look for problems before a model goes live, not after it fails. I can identify hidden data issues, explain the trade-offs of each fix, and recommend the evidence a team should collect before trusting a model with real people's reviews, careers, or health.</div>
+          </div>
+        </div>
+
+        <!-- KEY INSIGHTS -->
+        <div class="entry">
+          <div class="label">Key insights</div>
+          <div>
+            <ul>
+              <li>Clean before you split. Otherwise, duplicates leak into the test set and inflate the score.</li>
+              <li>Unusual data is not invalid data. An emoji or a different language can carry real meaning.</li>
+              <li>Historical labels record past decisions, including past bias, not ground truth.</li>
+              <li>Keeping data local protects privacy, but it does not fix inconsistent definitions or remove the need for governance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="btns" style="margin-top:36px">
+        <a class="btn btn-light" href="index.html#artifacts">&larr; Back to all projects</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Sharon Ochieng</span>
+    <span>Built with HTML and CSS, hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    var bar = document.getElementById('bar'), status = document.getElementById('status');
+    function update() {
+      var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+      bar.style.width = (n / boxes.length * 100) + '%';
+      status.textContent = n + ' of ' + boxes.length + ' checks complete.' + (n === boxes.length ? ' Ready for a careful pilot, with monitoring.' : '');
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', update); });
+  })();
+</script>
+</body>
+</html>
