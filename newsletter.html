@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Applied AI Brief | Sharon Ochieng</title>
+  <meta name="description" content="Project 6: a newsletter for non-technical readers explaining how AI changed business decisions in drug discovery, medical screening, and customer service in November 2026.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .lifecycle { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .stage-card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: 10px; padding: 18px; }
+    .stage-card.s2 { border-top-color: var(--amber); }
+    .stage-card.s3 { border-top-color: #2e75b6; }
+    .stage-card .num { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .stage-card h4 { margin: 6px 0 8px; font-size: 18px; }
+    .stage-card p { margin: 6px 0; font-size: 15px; }
+    .stage-card dt { font-weight: 700; font-size: 14px; margin-top: 10px; }
+    .stage-card dd { margin: 2px 0 0; font-size: 15px; }
+    .pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
+    .pages a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 2px 8px rgba(18,24,38,.06); }
+    .pages img { display: block; width: 100%; height: auto; }
+    .pages span { display: block; padding: 8px 12px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+    .tbl th, .tbl td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tbl th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    .tbl-wrap { overflow-x: auto; }
+    .muted { font-size: 14px; color: var(--muted); margin-top: 10px; }
+    .downloads { margin-top: 20px; }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Sharon Ochieng</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#about">About</a>
+      <a href="index.html#artifacts" aria-current="page">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="artifact-hero">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html#artifacts">&larr; All projects</a></div>
+      <p class="eyebrow">Project 6 · Communicating AI to non-technical audiences · AIML-500</p>
+      <h1>The Applied AI Brief: Where AI Went to Work in November 2026</h1>
+      <p>A three-page newsletter that explains, without jargon, how AI is changing business decisions in drug discovery, medical screening, and customer service.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <!-- VISUAL: three industries -->
+      <div class="lifecycle">
+        <div class="stage-card">
+          <span class="num">Industry 1 · Drug discovery</span>
+          <h4>Big pharma places its bets</h4>
+          <p>Isomorphic Labs raised $5 billion, and Roche and Merck signed AI drug-design collaborations.</p>
+          <dl>
+            <dt>How decisions change</dt>
+            <dd>AI ranks thousands of candidate molecules, and chemists test only the most promising ones.</dd>
+            <dt>The caution</dt>
+            <dd>The bet comes before clinical proof: Isomorphic's own pipeline was still preclinical.</dd>
+          </dl>
+        </div>
+        <div class="stage-card s2">
+          <span class="num">Industry 2 · Medical screening</span>
+          <h4>AI as the second pair of eyes</h4>
+          <p>England's NHS began EDITH, a trial of AI-assisted breast screening with nearly 700,000 women.</p>
+          <dl>
+            <dt>How decisions change</dt>
+            <dd>The trial tests whether one specialist plus AI can safely replace two specialists reading each mammogram.</dd>
+            <dt>The caution</dt>
+            <dd>False alarms that call healthy women back for more tests, which the trial is measuring.</dd>
+          </dl>
+        </div>
+        <div class="stage-card s3">
+          <span class="num">Industry 3 · Customer service</span>
+          <h4>The phone call gets an AI upgrade</h4>
+          <p>Salesforce agreed to acquire voice AI company Cresta, reportedly for about $2.7 billion.</p>
+          <dl>
+            <dt>How decisions change</dt>
+            <dd>From "human or bot?" to deciding which calls go to which, and measuring both by the same outcomes.</dd>
+            <dt>The caution</dt>
+            <dd>Trust: customers should know when they are talking to AI and always be able to reach a person.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="pages" aria-label="Newsletter pages">
+        <a href="Applied_AI_Brief_Newsletter.pdf" target="_blank" rel="noopener"><img src="newsletter-p-1.jpg" alt="Page 1 of the newsletter: introduction and drug discovery story" loading="lazy"><span>Page 1 · Drug discovery</span></a>
+        <a href="Applied_AI_Brief_Newsletter.pdf" target="_blank" rel="noopener"><img src="newsletter-p-2.jpg" alt="Page 2 of the newsletter: AI-assisted breast screening and voice AI in customer service" loading="lazy"><span>Page 2 · Screening and customer service</span></a>
+        <a href="Applied_AI_Brief_Newsletter.pdf" target="_blank" rel="noopener"><img src="newsletter-p-3.jpg" alt="Page 3 of the newsletter: the big picture and sources" loading="lazy"><span>Page 3 · The big picture and sources</span></a>
+      </div>
+      <div class="downloads">
+        <a class="btn btn-primary" href="Applied_AI_Brief_Newsletter.pdf" target="_blank" rel="noopener">Read the full newsletter (PDF)</a>
+      </div>
+
+      <div style="margin-top:48px">
+        <!-- TITLE -->
+        <div class="entry">
+          <div class="label">Title</div>
+          <div><h3>The Applied AI Brief, Issue 6: From Lab to Lobby: Where AI Went to Work in November</h3></div>
+        </div>
+
+        <!-- INTRODUCTION -->
+        <div class="entry">
+          <div class="label">Introduction</div>
+          <div>
+            <p>A monthly-style newsletter I wrote for my Machine Learning Fundamentals course. It follows real AI news from November 2026 across three industries and explains, for readers with no technical background, what happened, how it changes the way businesses make decisions, and what to watch next.</p>
+          </div>
+        </div>
+
+        <!-- OBJECTIVE -->
+        <div class="entry">
+          <div class="label">Description: objective</div>
+          <div>
+            <p>AI headlines are everywhere, but most of them describe demos or hype. My goal was to find the stories where AI moved into the daily work of real organizations, and to explain them clearly enough that a manager, a patient, or a customer could understand what is changing and why it matters. Each story answers the same three questions: what happened, how it changes business, and what its impact and future potential are.</p>
+          </div>
+        </div>
+
+        <!-- PROCESS -->
+        <div class="entry">
+          <div class="label">Description: process</div>
+          <div>
+            <ol>
+              <li><strong>Choose the industries:</strong> I selected three sectors that touch different readers: medicine development (science), cancer screening (patients), and customer service (everyday consumers).</li>
+              <li><strong>Research and verify:</strong> I gathered November 2026 announcements from company releases, government sources, and trade news, and checked every figure against at least one source listed at the end of the issue.</li>
+              <li><strong>Translate for the audience:</strong> I replaced jargon with plain language and analogies, such as AI as a "second reader" of scans, and added a short "from my own field" note connecting drug discovery to my computational chemistry research.</li>
+              <li><strong>Design for skimming:</strong> I used a consistent structure for each story, sidebars with timelines and key numbers, and a closing "big picture" section that ties the three industries together.</li>
+            </ol>
+            <div class="tbl-wrap" style="margin-top:16px">
+            <table class="tbl">
+              <thead><tr><th>Technical idea</th><th>How I explained it to readers</th></tr></thead>
+              <tbody>
+                <tr><td>Generative models for molecule and protein design</td><td>A pharma company licenses "a design engine" instead of doing everything in-house.</td></tr>
+                <tr><td>Human-in-the-loop decision support</td><td>AI reviews the scan after the appointment, and all clinical decisions stay with NHS staff.</td></tr>
+                <tr><td>False positives</td><td>Healthy women called back because the AI raised a false alarm.</td></tr>
+                <tr><td>Autonomous agents and governance</td><td>Companies want AI agents they control, not ones that act on their systems uninvited.</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOLS -->
+        <div class="entry">
+          <div class="label">Description: tools and tech</div>
+          <div>
+            <div class="tools">
+              <span>News and source research</span>
+              <span>Fact-checking against primary sources</span>
+              <span>Plain-language technical writing</span>
+              <span>Information design</span>
+              <span>HTML and CSS to PDF layout</span>
+              <span>Generative AI (Claude, Anthropic)</span>
+            </div>
+            <p class="muted">Research, writing, and layout were assisted by Claude (Anthropic). I chose the industries and angle, checked the facts against the cited sources, and wrote the "from my own field" note from my research experience.</p>
+          </div>
+        </div>
+
+        <!-- VALUE -->
+        <div class="entry">
+          <div class="label">Value proposition: unique value</div>
+          <div>
+            <div class="value-box">For <strong>organizations adopting AI and the non-technical leaders inside them</strong>, this project shows that I can turn fast-moving technical news into clear, accurate, decision-focused writing. I explain not only what an AI system does, but how it changes who decides what, and where the risks and limits are.</div>
+          </div>
+        </div>
+
+        <!-- RELEVANCE -->
+        <div class="entry">
+          <div class="label">Value proposition: relevance</div>
+          <div>
+            <p>Every organization adopting AI has to explain it to people who will not read a technical paper: executives approving budgets, staff whose jobs are changing, and customers deciding whether to trust it. Clear, honest communication about benefits and limits is what turns an AI pilot into a tool people actually use.</p>
+          </div>
+        </div>
+
+        <!-- KEY INSIGHTS -->
+        <div class="entry">
+          <div class="label">Key insights</div>
+          <div>
+            <ul>
+              <li>AI is not replacing decision-makers. It is changing where human judgment is spent.</li>
+              <li>The most responsible adoptions keep humans in charge and test AI before scaling, as the NHS trial does.</li>
+              <li>Big investments are bets, not proof. Readers deserve to know what has been shown and what has not.</li>
+              <li>Trust is the next barrier: people need to know when they are dealing with AI and how to reach a person.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- REFERENCES -->
+        <div class="entry">
+          <div class="label">References</div>
+          <div>
+            <ul class="sources">
+              <li>Business Wire. (2026, November 5). <em>Chai Discovery announces collaboration with Roche in AI-driven drug discovery</em>. Yahoo Finance.</li>
+              <li>GOV.UK. (2026). <em>World-leading AI trial to tackle breast cancer launched</em>.</li>
+              <li>Runtime Wire. (2026, November). <em>Salesforce agrees to acquire Cresta for a reported $2.7B to add voice agents to Service Cloud</em>.</li>
+              <li>Skift. (2026, November 11). <em>United Airlines moves to block personal AI agents from booking flights</em>.</li>
+              <li>The Neuron. (2026, November). <em>Can AI spot breast cancer earlier? The NHS wants to find out</em>.</li>
+            </ul>
+            <p class="muted">The full list of 11 sources is on page 3 of the newsletter.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="btns" style="margin-top:36px">
+        <a class="btn btn-light" href="index.html#artifacts">&larr; Back to all projects</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Sharon Ochieng</span>
+    <span>Built with HTML and CSS, hosted on GitHub Pages</span>
+  </div>
+</footer>
+</body>
+</html>
